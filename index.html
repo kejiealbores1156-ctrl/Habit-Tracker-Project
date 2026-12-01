@@ -8,7 +8,7 @@
   </head>
   <body>
     <header>
-      <img class="logo" src="pictures/grinch.jpg" />
+      <img class="logo" src="icons/sprout.svg" />
       <h1 class="website-title">FlowDo</h1>
       <nav>
         <a href="">
@@ -21,11 +21,22 @@
           <button class="progress-nav">Progress</button>
         </a>
       </nav>
-      <img class="account-logo" src="pictures/tawo.png" />
+      <img class="account-logo" src="icons/user.svg" />
     </header>
     <main>
       <div class="left-section">
-        <section class="welcome-section"></section>
+        <section class="welcome-section">
+          <h1 class="header">Welcome to FlowDo!</h1>
+          <p class="sub-header">Ready to build your habits today?</p>
+          <div class="date-container">
+            <img class="calendar-icon" src="icons/calendar-days.svg" />
+            <div class="date date-css"></div>
+          </div>
+
+          <p class="motivational-quote">
+            Small steps everyday lead to big results
+          </p>
+        </section>
         <section class="calendar-section"></section>
       </div>
       <div class="right-section">
@@ -34,10 +45,61 @@
           <section class="weekly-chart"></section>
         </div>
         <div class="bottom-part">
-          <section class="list-section"></section>
+          <section class="list-section">
+            <div class="header-section">
+              <div class="logo-part">
+                <img class="logo" src="icons/sprout.svg" />
+                <h1 class="header">FlowDo</h1>
+              </div>
+
+              <button class="add-list-button">
+                <svg
+                  class="plus-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-plus preview-icon"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+                Add to List
+              </button>
+            </div>
+            <div class="progress-section">
+              <p class="title">Your daily progress</p>
+              <div class="progress">
+                <div class="bar-container">
+                  <div class="bar-progress"></div>
+                </div>
+                <span class="progress-mark">3 out of 5 done</span>
+              </div>
+            </div>
+            <div class="habit-list js-habit-list">
+              <div class="habit-window">
+                <div class="icon-container">
+                  <img src="icons/notebook-pen.svg" />
+                </div>
+                <div class="habit-details">
+                  <span class="habit-title">Study Javascript</span>
+                  <span class="habit-genre">Learning &middot; 2 hours</span>
+                </div>
+                <input class="checkmark" type="checkbox" />
+                <img class="three-dots" src="icons/ellipsis-vertical.svg" />
+              </div>
+            </div>
+          </section>
           <section class="recent-section"></section>
         </div>
       </div>
     </main>
+
+    <script type="module" src="scripts/main.js"></script>
   </body>
 </html>
