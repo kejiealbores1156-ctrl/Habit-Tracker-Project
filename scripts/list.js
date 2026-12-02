@@ -1,23 +1,6 @@
-import { createModal, updatePage } from "./main.js";
+import { checkListQuantity, createModal, updatePage } from "./main.js";
 
-let habitList = [{
-    title: 'Study Javascript',
-    genre: 'Learning',
-    duration: '2 hours',
-    id: 'habit1'
-},
-{
-    title: 'Play CODM',
-    genre: 'Entertainment',
-    duration: '1 hour',
-    id: 'habit2'
-},
-{
-    title: 'Watch Anime',
-    genre: 'Entertainment',
-    duration: '3 hours',
-    id: 'habit3'
-}]
+export let habitList = JSON.parse(localStorage.getItem('habitList'))
 export function generateList() {
 const habitHTML = document.querySelector('.js-habit-list');
 let html = '';
@@ -31,7 +14,7 @@ habitList.forEach((habit) => {
                 <span class="habit-title">${habit.title}</span>
                 <span class="habit-genre">${habit.genre} &middot; ${habit.duration}</span>
             </div>
-            <input class="checkmark" type="checkbox" />
+            <input ${habit.checked ? 'checked' : ''} class="checkmark js-checkmark js-checkmark-${habit.id}" type="checkbox" data-habit-id="${habit.id}"/>
             <div class="three-dots-container">
                 <img class="three-dots js-three-dots" src="icons/ellipsis-vertical.svg" data-habit-id="${habit.id}"/>
                 <div class="option-modal js-modal js-modal-${habit.id}">
@@ -46,6 +29,7 @@ habitList.forEach((habit) => {
                 </div>
             </div>
         </div>
+        
     `
 })
 habitHTML.innerHTML = html
@@ -110,18 +94,21 @@ export function addToList() {
             title: titleInput.value,
             genre: genreInput.value,
             duration: `${timeDuration.value} ${durationUnit.value}`,
-            id: `habit${habitCount + 1}`
+            id: `habit${habitCount + 1}`,
+            checked: false
         })
+        
         habitCount = habitList.length
         console.log(habitList)
         createModal.classList.remove('modal-display')
+        
         updatePage()
         titleInput.value = ''
         timeDuration.value = ''
         genreInput.value = 'education'
         durationUnit.value = 'minutes'
     })
-    
+    console.log(habitList)
 }
 
 

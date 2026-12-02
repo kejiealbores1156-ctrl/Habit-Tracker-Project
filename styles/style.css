@@ -117,6 +117,53 @@ main {
     box-shadow: 0 0 5px rgba(0, 0, 0, .3);
     width: 100%;
     height: 100%;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+.total-habits,
+.completed-today,
+.completion-rate,
+.weekly-completion {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(252, 250, 250);
+    padding: 8px;
+    border-radius: 8px;
+    justify-content: center;
+    box-shadow: 0 0 3px rgba(0, 0, 0, .2)
+}
+.total-habits svg,
+.completed-today svg,
+.completion-rate svg,
+.weekly-completion svg {
+    width: 20px;
+}
+.total-habits .value,
+.completed-today .value,
+.completion-rate .value,
+.weekly-completion .value {
+    font-weight: 600;
+    font-size: 24px;
+}
+.total-habits .title-name,
+.completed-today .title-name,
+.completion-rate .title-name,
+.weekly-completion .title-name {
+    font-size: 11px;
+}
+.total-habits svg {
+    color: rgb(5, 5, 241);
+}
+.completed-today svg {
+    color: rgb(8, 212, 18);
+}
+.completion-rate svg {
+    color:rgb(112, 8, 231)
+}
+.weekly-completion svg {
+    color:rgb(238, 177, 11)
 }
 .weekly-chart {
     flex: 2;
@@ -328,7 +375,7 @@ main {
     gap: 6px;
     padding-bottom: 10px;
     border-bottom: solid 1px rgb(235, 235, 235);
-    margin-bottom: 10px;
+    
 }
 .progress-section .title {
     font-size: 13px;
@@ -346,10 +393,11 @@ main {
     overflow: hidden;
 }
 .bar-progress {
-    width: 60%;
+    width: 0%;
     background-color: green;
     height: 100%;
     border-radius: 10px;
+    transition: width 1s ease-in-out;
 }
 .progress-mark {
     font-size: 13px;
@@ -358,7 +406,9 @@ main {
     display: flex;
     flex-direction: column;
     gap: 10px;
-
+    height: 100%;
+    overflow: auto;
+    padding: 10px;
 }
 .habit-window {
     display: flex;
@@ -368,6 +418,7 @@ main {
     padding: 5px 10px;
     border-radius: 10px;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    
 }
 .icon-container {
     padding: 8px;
@@ -421,8 +472,8 @@ select {
     flex-direction: column;
     border-radius: 8px;
     width: 120px;
-    z-index: 1;
-    left: 20px;
+    z-index: 111111;
+    left: -120px;
     top: 0px;
     display: flex;
     opacity: 0;

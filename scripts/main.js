@@ -1,4 +1,4 @@
-import { generateList, modal, deleteHabit, addToList } from "./list.js"
+import { generateList, modal, deleteHabit, addToList, habitList } from "./list.js"
 
 const datehtml = document.querySelector('.date')
 const today = new Date()
@@ -17,6 +17,8 @@ export function updatePage() {
     generateList()
     modal()
     deleteHabit()
+    checkListQuantity()
+    localStorage.setItem('habitList', JSON.stringify(habitList))
 }
 
 const addButton = document.querySelector('.add-list-button')
@@ -32,3 +34,45 @@ closeIcon.addEventListener('click', () => {
 })
 
 addToList()
+
+export function checkListQuantity() {
+    const progressMark = document.querySelector('.js-progress-mark')
+    let checkedQuantity = 0;
+    const progressBar = document.querySelector('.js-progress-bar')
+
+    document.querySelectorAll('.js-checkmark')
+    .forEach((checkbox) => {
+        const {habitId} = checkbox.dataset
+        if (checkbox.checked) {
+            checkedQuantity++;
+            habitList.forEach((habit) => {
+                if (habit.id === habitId) {
+                    habit.checked = true
+                }
+            })
+        }  else if (!checkbox.checked) {
+            habitList.forEach((habit) => {
+                if (habit.id === habitId) {
+                    habit.checked = false
+                }
+            })
+        }
+    })
+
+    progressMark.innerHTML = `${checkedQuantity} out of ${habitList.length} done`
+
+    document.querySelectorAll('.js-checkmark')
+    .forEach((checkbox) => {
+        checkbox.addEventListener('click', () => {
+            checkListQuantity()
+        })
+    })
+
+    progressBar.style.width = `${(checkedQuantity/habitList.length) * 100}%`
+
+    localStorage.setItem('habitList', JSON.stringify(habitList))
+}
+
+
+
+
