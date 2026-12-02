@@ -23,6 +23,72 @@
       </nav>
       <img class="account-logo" src="icons/user.svg" />
     </header>
+    <div class="add-modal-container js-modal-create">
+      
+      <div class="add-modal">
+        <img class="close-icon js-close" src="icons/x.svg"/>
+        <div class="modal-container">
+          <div class="header">
+          
+          <svg class="sprout-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout preview-icon"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></svg>
+          <div class="header-title">
+            
+            <h1>Create your Todo</h1>
+            <p>Fill up the following areas below:</p>
+          </div>
+        </div>
+          <div class="title-input">
+          <span>Title</span>
+          <input class="js-title-input" required type="text" placeholder="Enter title">
+        </div>
+        <div class="genre-and-duration">
+          <div class="genre-input">
+            <span>Genre</span>
+            <select id="genre-selection">
+              <option value="education">Education</option>
+              <option value="entertainment">Entertainment</option>
+              <option value="personal development">Personal Development</option>
+              <option value="health & fitness">Health & Fitness</option>
+              <option value="technology">Technology</option>
+              <option value="social">Social</option>
+              <option value="self-care">Self-Care</option>
+              <option value="work">Work</option>
+            </select>
+          </div>
+
+          <div class="duration-input">
+          <span>Duration</span>
+          <div class="inputs-container">
+            <input class="number-input js-num-input" required type="number" placeholder="Enter number">
+            <select id="duration-unit-selection">
+              <option value="minutes">Minutes</option>
+              <option value="hours">Hours</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+        
+        
+        <button class="add-todo-btn js-add-todo">
+          <svg
+            class="plus-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-plus preview-icon"
+          >
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </svg>Add To-do</button>
+      </div>
+    </div>
     <main>
       <div class="left-section">
         <section class="welcome-section">
@@ -51,26 +117,29 @@
                 <img class="logo" src="icons/sprout.svg" />
                 <h1 class="header">FlowDo</h1>
               </div>
-
-              <button class="add-list-button">
-                <svg
-                  class="plus-icon"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-plus preview-icon"
-                >
-                  <path d="M5 12h14" />
-                  <path d="M12 5v14" />
-                </svg>
-                Add to List
-              </button>
+              
+                <button class="add-list-button">
+                  <svg
+                    class="plus-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-plus preview-icon"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                  Add to List
+                </button>
+                
+              
+              
             </div>
             <div class="progress-section">
               <p class="title">Your daily progress</p>
@@ -82,18 +151,7 @@
               </div>
             </div>
             <div class="habit-list js-habit-list">
-              <div class="habit-window">
-                <div class="icon-container">
-                  <img src="icons/notebook-pen.svg" />
-                </div>
-                <div class="habit-details">
-                  <span class="habit-title">Study Javascript</span>
-                  <span class="habit-genre">Learning &middot; 2 hours</span>
-                </div>
-                <input class="checkmark" type="checkbox" />
-                <img class="three-dots" src="icons/ellipsis-vertical.svg" />
-              </div>
-            </div>
+              
           </section>
           <section class="recent-section"></section>
         </div>

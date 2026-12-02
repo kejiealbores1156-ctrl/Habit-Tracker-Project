@@ -1,4 +1,4 @@
-import { generateList, modal, deleteHabit } from "./list.js"
+import { generateList, modal, deleteHabit, addToList } from "./list.js"
 
 const datehtml = document.querySelector('.date')
 const today = new Date()
@@ -18,3 +18,17 @@ export function updatePage() {
     modal()
     deleteHabit()
 }
+
+const addButton = document.querySelector('.add-list-button')
+const closeIcon = document.querySelector('.js-close')
+export const createModal = document.querySelector('.js-modal-create')
+
+addButton.addEventListener('click', () => {
+    
+    createModal.classList.add('modal-display')
+})
+closeIcon.addEventListener('click', () => {
+    createModal.classList.remove('modal-display')
+})
+
+addToList()

@@ -1,4 +1,4 @@
-import { updatePage } from "./main.js";
+import { createModal, updatePage } from "./main.js";
 
 let habitList = [{
     title: 'Study Javascript',
@@ -96,4 +96,32 @@ export function deleteHabit() {
         })
     })
 }
+let habitCount = habitList.length
+export function addToList() {
+    const titleInput = document.querySelector('.js-title-input')
+    const genreInput = document.querySelector('#genre-selection')
+    const timeDuration = document.querySelector('.js-num-input')
+    const durationUnit = document.querySelector('#duration-unit-selection')
+    const addBtn = document.querySelector('.js-add-todo')
+    
+    
+    addBtn.addEventListener('click', () => {
+        habitList.push({
+            title: titleInput.value,
+            genre: genreInput.value,
+            duration: `${timeDuration.value} ${durationUnit.value}`,
+            id: `habit${habitCount + 1}`
+        })
+        habitCount = habitList.length
+        console.log(habitList)
+        createModal.classList.remove('modal-display')
+        updatePage()
+        titleInput.value = ''
+        timeDuration.value = ''
+        genreInput.value = 'education'
+        durationUnit.value = 'minutes'
+    })
+    
+}
+
 
