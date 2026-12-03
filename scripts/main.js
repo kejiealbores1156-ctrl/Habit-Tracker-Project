@@ -38,7 +38,8 @@ addToList()
 export function checkListQuantity() {
     const progressMark = document.querySelector('.js-progress-mark')
     let checkedQuantity = 0;
-    const progressBar = document.querySelector('.js-progress-bar')
+    const progressBar = document.querySelector('.js-progress-bar');
+    let progressPercent;
 
     document.querySelectorAll('.js-checkmark')
     .forEach((checkbox) => {
@@ -67,11 +68,18 @@ export function checkListQuantity() {
             checkListQuantity()
         })
     })
+    progressPercent = ((checkedQuantity/habitList.length) * 100).toFixed(2)
+    progressBar.style.width = `${progressPercent}%`
 
-    progressBar.style.width = `${(checkedQuantity/habitList.length) * 100}%`
+    document.querySelector('.js-total-habit').innerHTML = habitList.length
+    document.querySelector('.js-completed-today').innerHTML = checkedQuantity
+    document.querySelector('.js-completion-rate').innerHTML = `${progressPercent}%`
+
 
     localStorage.setItem('habitList', JSON.stringify(habitList))
 }
+
+
 
 
 
